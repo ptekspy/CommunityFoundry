@@ -1,0 +1,12 @@
+node_modules
+.pnpm-store
+.next
+dist
+coverage
+.turbo
+.netlify
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

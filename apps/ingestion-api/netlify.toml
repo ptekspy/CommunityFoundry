@@ -1,0 +1,7 @@
+[build]
+command = "pnpm --filter @communityfoundry/ingestion-api build"
+publish = "/apps/ingestion-api/.next"
+
+[build.environment]
+NODE_VERSION = "22"
+PNPM_VERSION = "11.11.0"
