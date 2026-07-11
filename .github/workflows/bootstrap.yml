@@ -1,0 +1,41 @@
+name: Bootstrap CommunityFoundry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".bootstrap-scripts/**"
+      - ".github/workflows/bootstrap.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Expand monorepo
+        run: |
+          for script in .bootstrap-scripts/part-*.sh; do
+            bash "$script"
+          done
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.11.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Generate lockfile
+        run: pnpm install --lockfile-only
+      - name: Commit clean monorepo
+        run: |
+          rm -rf .bootstrap .bootstrap-parts .bootstrap-scripts .github/workflows/bootstrap.yml
+          git config user.name "communityfoundry-bootstrap[bot]"
+          git config user.email "communityfoundry-bootstrap[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Initial CommunityFoundry monorepo"
+          git push
